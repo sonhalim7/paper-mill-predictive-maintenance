@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-A = Path(r"C:\Users\Admin\AI_Agents_Workspace\.claude\agents")
+A = Path(__file__).resolve().parent.parent  # 저장소 기준 상대경로(저장소 최상위 폴더)
 VIZ, LG, FE = A / "화백/paper_machine_project_2026-12-08", A / "코더/paper_break_lgbm_2026-12-08", A / "코더/paper_break_features_2026-12-08"
 OUT = A / "자룡/2026-12-08_스마트제지공장_설비예지보전_프로젝트.html"
 read = lambda p: pd.read_csv(p, encoding="utf-8-sig")
@@ -188,7 +188,7 @@ S.append(sec("c1", "1. 프로젝트 한눈에",
         ["모델", "LightGBM 4.6.0, scikit-learn 1.9.1"], ["대시보드", "HTML + JavaScript + SVG (외부 라이브러리 없음)"]])
     + "<div class='keep'><h3>1.5 산출물</h3>" + tbl(["산출물", "내용"], [
         ["시각화 8종", "viz.py, G1~G8 그림, 실행 출력"], ["모델 실험 2건", "현재값 LightGBM(x61 포함/제외), 과거 파생변수 개선 실험"], ["후속 실험", "구간 라벨, PCA, 재가동 직후 점검 (7.4)"],
-        ["대시보드", "이 HTML의 5장"], ["문서", "HTML 1개 + PDF 1개 (이 문서)"]]) + "</div>"
+        ["대시보드", "이 문서의 5장"], ["문서", "HTML 1개 + PDF 1개 (이 문서)"]]) + "</div>"
     + "<h3>1.6 전체 흐름</h3>" + fig_flow))
 
 # 2
@@ -498,9 +498,9 @@ S.append(sec("c12", "12. 포트폴리오 활용",
         "외부 라이브러리 없는 HTML 대시보드로 문턱별 감지·오경보 비교"], "ol")
     + "<h3>12.3 재현 순서</h3><pre><code>python 재현_분석.py     # 분석관/paper_break_2026-12-08\npython viz.py           # 화백/paper_machine_project_2026-12-08\npython train_lgbm.py    # 코더/paper_break_lgbm_2026-12-08\npython features_lgbm.py # 코더/paper_break_features_2026-12-08\npython verify.py        # 분석관/project_review_2026-12-08\n# 후속 실험 (코더/paper_break_window_pca_2026-12-08), 순서대로\npython fit_lgbm.py && python evaluate.py && python restart_checks.py && python post_checks.py</code></pre>"
     + "<p class='src'>이 문서를 만들면서 위 스크립트를 다시 실행하지는 않았다. 저장된 결과를 사용했다.</p>"
-    + "<div class='note'>공개 전 확인: 비상업(CC BY-NC-SA 4.0)·출처 표시·같은 조건 배포를 지킨다. 이 HTML에는 가공 데이터가 들어 있다. 원본 데이터 파일은 올리지 않는 편이 안전하다. AI 도구의 도움을 받은 범위를 밝히는 것을 권한다.</div>"))
+    + "<div class='note'>데이터 이용 조건: 비상업(CC BY-NC-SA 4.0)·출처 표시·같은 조건 배포를 지킨다. 원본 데이터는 포함하지 않으며 출처에서 받는다.</div>"))
 S.append(sec("ap", "부록. 파일 구조와 용어",
-    kc(["경로 기준: AI_Agents_Workspace\\.claude\\agents\\"])
+    kc(["경로 기준: 저장소 최상위 폴더"])
     + "<h3>A. 파일 구조</h3>" + tbl(["폴더 / 파일", "역할"], [
         ["<code>분석관\\paper_break_2026-12-08</code>", "원본, 전처리 사본, 태그 설명, 기초 분석, 출처"],
         ["<code>화백\\paper_machine_project_2026-12-08</code>", "viz.py, G1~G8, 설명.md, 출력.txt"],
